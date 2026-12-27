@@ -1,0 +1,26 @@
+# A draft on all your channels for every release. Copy it to .github/workflows,
+# and save your key as the repository secret POSTALUMA_KEY.
+name: Post about the release
+on:
+  release:
+    types: [published]
+permissions: {}
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Save a draft
+        env:
+          POSTALUMA_KEY: ${{ secrets.POSTALUMA_KEY }}
+          TEXT: ${{ github.event.repository.name }} ${{ github.event.release.tag_name }} is out. ${{ github.event.release.html_url }}
+          RELEASE: ${{ github.event.release.id }}
+        run: |
+          api=https://api.postaluma.com/v1
+          auth="Authorization: Bearer $POSTALUMA_KEY"
+          channels=$(curl -sS --fail-with-body "$api/channels" -H "$auth" |
+            jq '[.channels[] | select((.needs_reconnecting or .paused) | not) | { id }]')
+          # Add "time": "next" to plan it instead of saving a draft.
+          jq -n --arg text "$TEXT" --argjson channels "$channels" '{ $text, $channels }' |
+            curl -sS --fail-with-body "$api/posts" -H "$auth" \
+              -H "Content-Type: application/json" \
+              -H "Idempotency-Key: release-$RELEASE" -d @-
