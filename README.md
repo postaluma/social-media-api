@@ -13,7 +13,7 @@ curl https://api.postaluma.com/v1/posts \
   }'
 ```
 
-**Networks:** Bluesky, Mastodon, Telegram, Discord, WordPress, Ghost and Dev.to. Instagram, TikTok, YouTube, Facebook and Threads are coming soon.
+**Networks:** Bluesky, Mastodon, Telegram, Discord, WordPress, Ghost, Dev.to and [more](https://postaluma.com/networks).
 
 ## Get a key
 
@@ -29,7 +29,7 @@ A key can publish on your channels. Keep it on your server and out of your repos
 
 ## Examples
 
-They need nothing but the key: no packages to install. Node.js 20 or newer, Python 3.9 or newer.
+They need nothing but the key: no packages to install. If you’d rather have one for Node.js or your terminal, there’s [postaluma](https://github.com/postaluma/postaluma-node). Node.js 20 or newer, Python 3.9 or newer.
 
 | Example | What it does |
 | --- | --- |
@@ -89,6 +89,7 @@ The answer is always `{ "error": "…" }`, in plain words. If a network would re
 - [Every address and field](https://postaluma.com/docs/api-reference), also as [OpenAPI](https://api.postaluma.com/v1/openapi.json) for Postman and code generators
 - [Webhooks](https://postaluma.com/docs/webhooks)
 - [social-media-mcp](https://github.com/postaluma/social-media-mcp), for AI assistants
+- [postaluma-node](https://github.com/postaluma/postaluma-node), the package for Node.js and the terminal
 - [n8n-nodes-postaluma](https://github.com/postaluma/n8n-nodes-postaluma), for n8n
 
 Questions: open an issue here or write to support@postaluma.com.
